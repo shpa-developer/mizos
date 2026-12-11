@@ -32,7 +32,7 @@
     "name": "Mizos",
     "description": "Body measurement app to save and share measurements with tailors. Store sizes for your whole family — shirts, pants, suits, shoes, rings, and more.",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Android, iOS",
+    "operatingSystem": "Android",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -384,11 +384,11 @@
     <h1 class="brand">mizo<span>s</span></h1>
     <p class="tagline">Your measurements, always handy. Store sizes for your whole family. Share with tailors in one tap.</p>
     <h2 class="hero-subtitle">The body measurement app for families and tailors</h2>
-    <div class="cta-row">
-      <a class="btn btn-accent" href="#" id="downloadBtn">Download App</a>
+    <div class="cta-row" id="heroCta">
+      <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=in.mizos.measurements">Download for Android</a>
       <a class="btn btn-outline" href="/create">Create a measurement link</a>
     </div>
-    <p class="hero-note">No install needed — build a link in your browser &middot; <a href="#how">How it works</a></p>
+    <p class="hero-note" id="heroNote">No install needed — build a link in your browser &middot; <a href="#how">How it works</a></p>
   </section>
 
   <!-- Features -->
@@ -504,9 +504,8 @@
   <section class="cta-section">
     <h2>Stop texting your tailor the wrong size</h2>
     <p>Free. No account. Works offline.</p>
-    <div class="cta-row" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-      <a class="btn btn-accent" href="#" id="downloadBtn2">Download for Android</a>
-      <a class="btn" href="#" id="downloadBtn3" style="background:var(--primary);color:#fff;">Download for iPhone</a>
+    <div class="cta-row" id="bottomCta" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=in.mizos.measurements">Download for Android</a>
     </div>
     <p style="margin-top:20px;margin-bottom:0;">Or <a href="/create" style="color:var(--accent);font-weight:600;text-decoration:none;">create a measurement link</a> without installing.</p>
   </section>
@@ -518,21 +517,18 @@
   </footer>
 
   <script>
+    const PLAY_STORE = 'https://play.google.com/store/apps/details?id=in.mizos.measurements';
     const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    // TODO: Replace with actual store URLs when published
-    const IOS_STORE_URL = '#';
-    const ANDROID_STORE_URL = '#';
 
-    document.querySelectorAll('[id^="downloadBtn"]').forEach(btn => {
-      if (isIos) {
-        btn.href = IOS_STORE_URL;
-        btn.textContent = 'Download for iPhone';
-      } else {
-        btn.href = ANDROID_STORE_URL;
-        btn.textContent = 'Download for Android';
-      }
-    });
+    if (isIos) {
+      document.getElementById('heroCta').innerHTML =
+        '<a class="btn btn-outline" href="/create">Create a measurement link</a>';
+      document.getElementById('heroNote').innerHTML =
+        'iPhone app coming soon &middot; Use the <a href="/create">web link builder</a> in the meantime';
+
+      document.getElementById('bottomCta').innerHTML =
+        '<p style="color:var(--text-sec);font-size:15px;">iPhone app coming soon. Use the <a href="/create" style="color:var(--accent);font-weight:600;text-decoration:none;">web link builder</a> to create and share measurements now.</p>';
+    }
   </script>
 </body>
 </html>
