@@ -3,7 +3,9 @@
     "allow": [
       "Bash(dig mizos.in A +short)",
       "Bash(dig www.mizos.in CNAME +short)",
-      "WebFetch(domain:docs.expo.dev)"
+      "WebFetch(domain:docs.expo.dev)",
+      "WebFetch(domain:support.google.com)",
+      "Bash(git commit *)"
     ]
   },
   "enabledPlugins": {

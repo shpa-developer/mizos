@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mizos — Links</title>
+  <meta name="description" content="Download Mizos, create a measurement link, or read our guides. All links in one place.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="Mizos — Links">
+  <meta property="og:description" content="Body measurement app for families and tailors. Free, offline, no account.">
+  <meta property="og:url" content="https://mizos.in/links">
+  <meta property="og:site_name" content="Mizos">
+  <meta property="og:image" content="https://mizos.in/og-image.png">
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-567WPRJF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <style>
+    :root {
+      --primary: #1A1A1A;
+      --accent: #2D5BE3;
+      --accent-light: #EEF2FF;
+      --bg: #F5F5F5;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-sec: #6B6B6B;
+      --border: #E5E5E5;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      flex: 1;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .brand span { color: var(--accent); }
+
+    .tagline {
+      font-size: 15px;
+      color: var(--text-sec);
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .link:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(45,91,227,0.08);
+    }
+    .link .icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      width: 28px;
+      text-align: center;
+    }
+    .link .meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .link .label { display: block; }
+    .link .desc {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-sec);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .link .arrow {
+      font-size: 18px;
+      color: var(--text-sec);
+      flex-shrink: 0;
+    }
+
+    .link-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .link-primary .desc { color: rgba(255,255,255,0.7); }
+    .link-primary .arrow { color: rgba(255,255,255,0.6); }
+    .link-primary:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(45,91,227,0.2);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-sec);
+      margin-top: 20px;
+      margin-bottom: -2px;
+      align-self: flex-start;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="brand">mizo<span>s</span></div>
+    <p class="tagline">Your measurements, always handy.<br>Save sizes for your family. Share with tailors.</p>
+
+    <div class="links">
+
+      <a class="link link-primary" href="#" id="downloadLink">
+        <span class="icon">📲</span>
+        <span class="meta">
+          <span class="label">Download the app</span>
+          <span class="desc">Free · No account · Works offline</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link" href="/create">
+        <span class="icon">🔗</span>
+        <span class="meta">
+          <span class="label">Create a measurement link</span>
+          <span class="desc">No install needed — build and share from your browser</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <span class="section-label">Guides</span>
+
+      <a class="link" href="/blog/how-to-measure-yourself-for-clothes">
+        <span class="icon">📏</span>
+        <span class="meta">
+          <span class="label">How to measure yourself for clothes</span>
+          <span class="desc">All 10 key body measurements explained</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link" href="/blog/how-to-take-chest-measurements">
+        <span class="icon">👔</span>
+        <span class="meta">
+          <span class="label">How to take chest measurements</span>
+          <span class="desc">Step-by-step for shirts, suits, and jackets</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link" href="/blog/how-to-share-measurements-with-tailor">
+        <span class="icon">📤</span>
+        <span class="meta">
+          <span class="label">How to share measurements with your tailor</span>
+          <span class="desc">Format them right so nothing gets lost</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <span class="section-label">More</span>
+
+      <a class="link" href="/">
+        <span class="icon">🌐</span>
+        <span class="meta">
+          <span class="label">mizos.in</span>
+          <span class="desc">Visit the website</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    <a href="/">mizos.in</a> · <a href="mailto:hello@mizos.in">Contact</a>
+  </footer>
+
+  <script>
+    var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    // TODO: Replace with actual store URLs when published
+    var IOS_URL = '#';
+    var ANDROID_URL = '#';
+    var link = document.getElementById('downloadLink');
+    link.href = isIos ? IOS_URL : ANDROID_URL;
+  </script>
+</body>
+</html>
