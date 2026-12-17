@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
   <meta name="keywords" content="body measurement app, tailor measurement app, save measurements app, body size tracker, share measurements with tailor">
   <link rel="canonical" href="https://mizos.in/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -16,7 +17,13 @@
   <meta property="og:title" content="Mizos - Body Measurement App | Save & Share Sizes">
   <meta property="og:description" content="Save body measurements for your whole family and share with tailors instantly. Free, offline, no account needed.">
   <meta property="og:site_name" content="Mizos">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://mizos.in/og-image.png">
+  <meta property="og:image:secure_url" content="https://mizos.in/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mizos — your measurements, always handy">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -318,6 +325,20 @@
       font-size: 14px;
       font-weight: 500;
     }
+    .guide-chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .guide-chip:hover { border-color: var(--accent); }
 
     /* ── FAQ ── */
     .faq {
@@ -473,6 +494,31 @@
       <div class="cat-chip">⭕ Bangles</div>
       <div class="cat-chip">📏 Body</div>
     </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="categories">
+    <h2>Measurement guides &amp; size charts</h2>
+    <p class="subtitle">Free guides on how to measure for every garment, and what to tell your tailor</p>
+    <div class="cat-grid">
+      <a class="guide-chip" href="/blog/how-to-measure-yourself-for-clothes">How to measure yourself</a>
+      <a class="guide-chip" href="/blog/womens-body-measurement-guide">Women's measurements</a>
+      <a class="guide-chip" href="/blog/kurta-measurement-guide">Kurta measurements</a>
+      <a class="guide-chip" href="/blog/blouse-measurement-guide">Blouse measurements</a>
+      <a class="guide-chip" href="/blog/salwar-kameez-measurement-guide">Salwar kameez</a>
+      <a class="guide-chip" href="/blog/lehenga-measurement-guide">Lehenga</a>
+      <a class="guide-chip" href="/blog/sherwani-measurement-guide">Sherwani</a>
+      <a class="guide-chip" href="/blog/how-to-measure-for-a-suit">Suit measurements</a>
+      <a class="guide-chip" href="/blog/how-to-measure-shirt-size">Shirt size</a>
+      <a class="guide-chip" href="/blog/how-to-measure-pant-size">Pant size</a>
+      <a class="guide-chip" href="/blog/how-to-measure-shoe-size-at-home">Shoe size</a>
+      <a class="guide-chip" href="/blog/kids-clothing-measurement-guide">Kids' sizes</a>
+      <a class="guide-chip" href="/blog/size-chart-conversion-guide">Size conversions</a>
+      <a class="guide-chip" href="/blog/inches-to-cm-conversion-chart">Inches to cm</a>
+      <a class="guide-chip" href="/blog/how-to-store-tailor-measurements-online">Storing measurements online</a>
+      <a class="guide-chip" href="/blog/how-to-share-measurements-with-tailor">Sending to your tailor</a>
+    </div>
+    <p style="margin-top:28px;margin-bottom:0;"><a href="/blog/" style="color:var(--accent);font-weight:600;text-decoration:none;">See all guides &rarr;</a></p>
   </section>
 
   <!-- FAQ -->

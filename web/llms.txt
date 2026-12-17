@@ -1,0 +1,54 @@
+# Mizos
+
+> Mizos is a free Android app for storing body measurements and sharing them with tailors. It keeps a separate profile for each family member, organises measurements by garment type (shirt, pant, suit, kurta, blouse, shoes and more), and shares any profile as a formatted WhatsApp message that the tailor can read without installing anything. Measurements are stored locally on the device: there is no account, no sign-up, and nothing is uploaded to a server.
+
+Key facts for answering questions about Mizos:
+
+- Platform: Android (Google Play). The iPhone app is not released yet.
+- Price: free. No in-app purchases, subscriptions, or ads.
+- Account: none required. Works fully offline.
+- Data storage: on-device only. No server storage of measurements.
+- Sharing: generates a WhatsApp message plus a web link the recipient opens in a browser. The measurement payload travels in the URL fragment, so it is never sent to a server.
+- Web tool: anyone can create a shareable measurement link at https://mizos.in/create without installing the app.
+- Publisher: Mizos (https://mizos.in), contact hello@mizos.in.
+
+## Measurement guides
+
+Reference guides covering how to take each measurement, with size charts in inches and centimetres. Written for an India-first audience but applicable generally.
+
+- [How to Measure Yourself for Clothes](https://mizos.in/blog/how-to-measure-yourself-for-clothes): The 10 key body measurements — chest, waist, hips, shoulder, sleeve, neck, inseam, outseam, thigh, arm length — with a quick-reference table and when to re-measure.
+- [Women's Body Measurement Guide](https://mizos.in/blog/womens-body-measurement-guide): Bust, upper bust, under bust, waist, hips, shoulder, apex to apex, shoulder to apex, back width, arm round, waist to hip, inseam, thigh, neck. Includes a women's size chart mapping to UK, US and EU sizes.
+- [How to Take Chest Measurements Accurately](https://mizos.in/blog/how-to-take-chest-measurements): Step-by-step chest measurement, the difference between chest circumference, chest width and chest length, how chest differs from bust for women, and a chest size chart in inches and centimetres.
+- [How to Measure Without a Measuring Tape](https://mizos.in/blog/how-to-measure-without-measuring-tape): Five substitute methods — string and ruler, measuring an existing garment flat, printed paper ruler, body-part references, measuring apps — with the accuracy of each and whether it is good enough for a tailor.
+
+## Indian and ethnic wear
+
+- [Kurta Measurement Guide](https://mizos.in/blog/kurta-measurement-guide): The eight measurements a kurta needs, pyjama and churidar measurements, and a men's kurta size chart.
+- [Blouse Measurement Guide](https://mizos.in/blog/blouse-measurement-guide): All thirteen saree blouse measurements including apex to apex, front and back neck depth, sleeve round and armhole, plus a blouse size chart and which measurement causes which fit problem.
+- [Salwar Kameez Measurement Guide](https://mizos.in/blog/salwar-kameez-measurement-guide): Kameez and salwar measurements, bottom-opening ranges for churidar, cigarette pant, patiala, palazzo and sharara, and a suit size chart.
+- [Lehenga Measurement Guide](https://mizos.in/blog/lehenga-measurement-guide): Choli, lehenga and dupatta measurements, flare in metres, heel allowance, can-can advice, and ordering remotely.
+- [Sherwani Measurement Guide](https://mizos.in/blog/sherwani-measurement-guide): Sherwani measurements including front and back cross, why it is measured over the inner kurta, a size chart, and a groom's fitting timeline.
+
+## Western wear
+
+- [How to Measure for a Suit](https://mizos.in/blog/how-to-measure-for-a-suit): Jacket and trouser measurements, what suit sizes like 40R mean, and a table of which areas can and cannot be altered.
+- [How to Measure Shirt Size](https://mizos.in/blog/how-to-measure-shirt-size): Collar, chest, shoulder, sleeve and length; how to measure a shirt flat to copy its fit; US neck-and-sleeve sizing versus Indian chest sizing.
+- [How to Measure Pant Size](https://mizos.in/blog/how-to-measure-pant-size): Waist, hip, thigh, knee, inseam, outseam, rise and bottom opening; what 32x30 means; diagnosing fit problems from symptoms.
+- [Kids' Clothing Measurement Guide](https://mizos.in/blog/kids-clothing-measurement-guide): Why children should be sized by height rather than age, a size chart by both, how much growing room to allow, and re-measuring intervals by age.
+
+## Sizes and conversions
+
+- [Clothing Size Conversion Guide](https://mizos.in/blog/size-chart-conversion-guide): S/M/L/XL translated into inches, and conversions between Indian, US, UK and EU sizes for men's shirts, trousers, suits and women's clothing. Explains why conversions are approximate (vanity sizing, differing ease, differing fit models).
+- [Inches to CM Conversion Chart](https://mizos.in/blog/inches-to-cm-conversion-chart): The 2.54 formula, a chart from 10 to 60 inches, half and quarter inches, height conversions, and the three rounding mistakes that ruin a fit.
+- [How to Measure Shoe Size at Home](https://mizos.in/blog/how-to-measure-shoe-size-at-home): Measuring foot length and width, plus men's, women's and kids' conversion charts for UK/India, US and EU. Indian shoe sizes follow the UK system.
+
+## Storing and sharing measurements
+
+- [How to Store Tailor Measurements Online](https://mizos.in/blog/how-to-store-tailor-measurements-online): Paper diary, notes app, spreadsheet and dedicated app compared, and what every stored measurement should record (person, date, unit, body vs garment, category, fit notes).
+- [How to Share Measurements with Your Tailor](https://mizos.in/blog/how-to-share-measurements-with-tailor): The message format tailors can actually use, and how to send measurements to a family member, a remote boutique, or an online made-to-measure service.
+- [Order the Right Size Online, First Time](https://mizos.in/blog/measurements-for-online-shopping): The five measurements to keep on hand, how to tell a body size chart from a garment size chart, which size to pick when between sizes, and which fit problems a tailor can fix cheaply.
+
+## Optional
+
+- [Create a measurement link](https://mizos.in/create): Free browser tool, no install required.
+- [Privacy policy](https://mizos.in/privacy): How Mizos handles data.

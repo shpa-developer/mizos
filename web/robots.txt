@@ -1,0 +1,52 @@
+User-agent: *
+Allow: /
+
+# Shared measurement links. No unique content to index, and the URLs can carry
+# a person's name and body measurements.
+Disallow: /m
+Disallow: /m.html
+
+# AI answer engines and training crawlers are welcome: the measurement guides are
+# reference content, and being cited in an AI answer is worth more to us than the
+# pageview it replaces. Listed explicitly so the intent is unambiguous.
+User-agent: GPTBot
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /m
+Disallow: /m.html
+
+Sitemap: https://mizos.in/sitemap.xml

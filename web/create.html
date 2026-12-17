@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +8,20 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mizos.in/create">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mizos.in/create">
   <meta property="og:title" content="Create a Measurement Link | Mizos">
   <meta property="og:description" content="Pick a template, enter measurements, and share a clean link with your tailor on WhatsApp. Free, no sign-up.">
   <meta property="og:site_name" content="Mizos">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://mizos.in/og-image.png">
+  <meta property="og:image:secure_url" content="https://mizos.in/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mizos — your measurements, always handy">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Create a Measurement Link | Mizos">
@@ -580,7 +587,10 @@
       fields.forEach(function (f) {
         params.append('f_' + f.key, f.unit ? f.value + ' ' + f.unit : f.value);
       });
-      return BASE_URL + '/m?' + params.toString();
+      // Payload goes in the fragment, not the query string: fragments are never
+      // sent to the server, never land in Referer headers, and never reach
+      // analytics. Names and body measurements stay on the device.
+      return BASE_URL + '/m#' + params.toString();
     }
 
     function buildMessage(fields, link) {

@@ -16,5 +16,8 @@ export function encodeShareLink(data: SharedMeasurement): string {
     const val = f.unit ? `${f.value} ${f.unit}` : f.value;
     params.append(`f_${f.key}`, val);
   }
-  return `${WEB_BASE_URL}/m?${params.toString()}`;
+  // The payload goes in the URL fragment, not the query string: fragments are
+  // never sent to the server, never appear in Referer headers, and never reach
+  // analytics. Names and body measurements must not leave the device.
+  return `${WEB_BASE_URL}/m#${params.toString()}`;
 }

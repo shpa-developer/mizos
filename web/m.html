@@ -1,11 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mizos — Shared Measurements</title>
   <meta name="description" content="View and save shared body measurements">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Link preview (WhatsApp, Instagram DMs, Facebook, Threads, Telegram, iMessage).
+       Deliberately generic: the preview must never leak the measurements in the URL. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mizos.in/m">
+  <meta property="og:title" content="Measurements shared with you">
+  <meta property="og:description" content="Tap to view the measurements. No app or sign-up needed — opens right in your browser.">
+  <meta property="og:site_name" content="Mizos">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://mizos.in/og-image.png">
+  <meta property="og:image:secure_url" content="https://mizos.in/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mizos — your measurements, always handy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Measurements shared with you">
+  <meta name="twitter:description" content="Tap to view the measurements. No app or sign-up needed.">
+  <meta name="twitter:image" content="https://mizos.in/og-image.png">
+  <!-- Runs before the analytics tag so the measurement payload never reaches it.
+       Current links carry the payload in the fragment, which browsers never send
+       anywhere. Links shared by older app versions still carry it in the query
+       string, so capture those and scrub the URL before GTM can read
+       location.search as page_location. Must stay above the GTM tag. -->
+  <script>
+    (function () {
+      var q = window.location.search;
+      if (q && q.length > 1) {
+        window.__mizosLegacyPayload = q.replace(/^\?/, '');
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) {
+          /* Non-fatal: the page still renders, the URL just stays as it was. */
+        }
+      }
+    })();
+  </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-567WPRJF"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -109,6 +147,7 @@
       font-family: inherit;
     }
     .btn-accent { background: var(--accent); color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; margin-top: 10px; }
     .btn-secondary {
       background: var(--bg);
       color: var(--text);
@@ -162,6 +201,7 @@
 
     <div class="actions">
       <button class="btn btn-accent" id="openApp" onclick="openInApp()">Save in Mizos</button>
+      <button class="btn btn-wa" id="forwardBtn" onclick="forwardMeasurements()">Forward on WhatsApp</button>
       <button class="btn btn-secondary" id="copyBtn" onclick="copyMeasurements()">Copy to clipboard</button>
       <a class="btn btn-secondary" id="storeBtn" href="#" style="display:none">Get the app</a>
       <p class="status" id="status"></p>
@@ -182,7 +222,21 @@
       shoes: 'Shoes', eyeglasses: 'Eyeglasses', ring: 'Ring', bangles: 'Bangles', body: 'Body',
     };
 
-    const params = new URLSearchParams(window.location.search);
+    // Preferred source is the fragment. Fall back to the query string captured
+    // and scrubbed in the head, so links shared from older app versions still open.
+    function readPayload() {
+      var hash = window.location.hash.replace(/^#/, '');
+      if (hash) return hash;
+      return window.__mizosLegacyPayload || '';
+    }
+
+    const params = new URLSearchParams(readPayload());
+
+    // The shareable form of this page, always fragment-based.
+    function canonicalShareUrl() {
+      var p = params.toString();
+      return window.location.origin + window.location.pathname + (p ? '#' + p : '');
+    }
     const profileName = params.get('n') || '';
     const cat = params.get('cat') || '';
     const label = params.get('label') || LABELS[cat] || cat;
@@ -200,12 +254,17 @@
       document.getElementById('tagContainer').appendChild(tag);
     }
 
+    // 'f_chest_round' -> 'Chest Round'
+    function fieldLabel(key) {
+      return key.slice(2).replace(/_/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+    }
+
     const fieldsEl = document.getElementById('fields');
     let fieldCount = 0;
     for (const [key, value] of params.entries()) {
       if (!key.startsWith('f_')) continue;
       fieldCount++;
-      const fieldName = key.slice(2).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const fieldName = fieldLabel(key);
       const div = document.createElement('div');
       div.className = 'field';
       const nameEl = document.createElement('span');
@@ -222,6 +281,16 @@
     if (fieldCount === 0) {
       document.getElementById('empty').style.display = 'block';
       document.getElementById('copyBtn').style.display = 'none';
+      document.getElementById('forwardBtn').style.display = 'none';
+    }
+
+    function measurementPairs() {
+      var pairs = [];
+      for (var [key, value] of params.entries()) {
+        if (!key.startsWith('f_')) continue;
+        pairs.push({ name: fieldLabel(key), value: value });
+      }
+      return pairs;
     }
 
     function copyMeasurements() {
@@ -230,41 +299,94 @@
       else if (categoryLabel) lines.push(categoryLabel);
       if (label && label !== categoryLabel) lines.push(label);
       lines.push('');
-      for (var [key, value] of params.entries()) {
-        if (!key.startsWith('f_')) continue;
-        var name = key.slice(2).replace(/_/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-        lines.push(name + ': ' + value);
+      measurementPairs().forEach(function(p) { lines.push(p.name + ': ' + p.value); });
+
+      var btn = document.getElementById('copyBtn');
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        document.getElementById('status').textContent = 'Could not copy — select the measurements above instead.';
+        return;
       }
       navigator.clipboard.writeText(lines.join('\n')).then(function() {
-        var btn = document.getElementById('copyBtn');
         btn.textContent = 'Copied!';
         setTimeout(function() { btn.textContent = 'Copy to clipboard'; }, 2000);
+      }, function() {
+        document.getElementById('status').textContent = 'Could not copy — select the measurements above instead.';
       });
+    }
+
+    // Mirrors the message format used by create.html and the app itself.
+    function buildShareMessage() {
+      var who = profileName || 'Someone';
+      var what = categoryLabel || 'measurement';
+      var text = who + "'s " + what + ' measurements';
+      if (label && label !== categoryLabel) text += ' (' + label + ')';
+      text += ':\n';
+      text += measurementPairs().map(function(p) { return p.name + ': ' + p.value; }).join(', ') + '.';
+      // Rebuilt rather than read off location.href: for a legacy query-string
+      // link the payload has already been scrubbed out of the URL, and forwarding
+      // it verbatim would send an empty link. This always emits the new form.
+      text += '\n\nSave in app: ' + canonicalShareUrl();
+      return text;
+    }
+
+    function forwardMeasurements() {
+      var message = buildShareMessage();
+      if (navigator.share) {
+        navigator.share({ text: message }).catch(function() {});
+        return;
+      }
+      window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    }
+
+    // Native sheet reaches more apps than WhatsApp alone — say so when available.
+    if (navigator.share) {
+      var fwd = document.getElementById('forwardBtn');
+      fwd.textContent = 'Forward measurements';
+      fwd.className = 'btn btn-secondary';
     }
 
     const deepLink = 'mizos:///import?' + params.toString();
     const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isAndroid = /Android/i.test(navigator.userAgent);
 
-    // TODO: Replace with actual store URLs
+    // iOS app is not released yet — leave IOS_STORE_URL empty until it is.
     const IOS_STORE_URL = '';
-    const ANDROID_STORE_URL = '';
+    const ANDROID_STORE_URL = 'https://play.google.com/store/apps/details?id=in.mizos.measurements&utm_source=share_link&utm_medium=measurement_link&utm_campaign=m_page';
+
+    function showStoreFallback() {
+      var status = document.getElementById('status');
+      var storeBtn = document.getElementById('storeBtn');
+      var storeUrl = isIos ? IOS_STORE_URL : ANDROID_STORE_URL;
+
+      if (storeUrl) {
+        status.textContent = "Don't have the app yet?";
+        storeBtn.style.display = 'block';
+        storeBtn.href = storeUrl;
+        storeBtn.textContent = isIos ? 'Download for iPhone' : 'Get Mizos on Google Play';
+      } else if (isIos) {
+        status.textContent = 'The iPhone app is coming soon. Copy the measurements for now.';
+      } else {
+        status.textContent = 'Open this link on your phone to save these measurements in Mizos.';
+      }
+    }
 
     function openInApp() {
       document.getElementById('status').textContent = 'Opening Mizos...';
+
+      // If the app takes over, the page is backgrounded — don't nag users who
+      // already have it installed.
+      var handedOff = false;
+      function markHandedOff() { handedOff = true; }
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) markHandedOff();
+      });
+      window.addEventListener('pagehide', markHandedOff);
+      window.addEventListener('blur', markHandedOff);
+
       window.location.href = deepLink;
 
       setTimeout(function() {
-        document.getElementById('status').textContent = "Don't have the app yet?";
-        var storeUrl = isIos ? IOS_STORE_URL : ANDROID_STORE_URL;
-        if (storeUrl) {
-          var storeBtn = document.getElementById('storeBtn');
-          storeBtn.style.display = 'block';
-          storeBtn.href = storeUrl;
-          storeBtn.textContent = isIos ? 'Download for iPhone' : 'Download for Android';
-        } else {
-          document.getElementById('status').textContent = 'Search "Mizos" on your app store to save these measurements.';
-        }
+        if (handedOff || document.hidden) return;
+        showStoreFallback();
       }, 1500);
     }
   </script>

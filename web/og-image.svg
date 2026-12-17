@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1F1F1F"/>
+      <stop offset="100%" stop-color="#141414"/>
+    </linearGradient>
+    <style>
+      .f { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1200" fill="#1A1A1A"/>
+  <g transform="translate(0,285)">
+  <rect width="1200" height="630" fill="#1A1A1A"/>
+
+  <!-- measuring tape motif: ticks along the bottom -->
+  <g opacity="0.22">
+    <rect x="0" y="548" width="1200" height="82" fill="#2D5BE3" opacity="0.10"/>
+    <g fill="#2D5BE3">
+      <rect x="60"  y="548" width="4" height="40"/>
+      <rect x="120" y="548" width="4" height="24"/>
+      <rect x="180" y="548" width="4" height="24"/>
+      <rect x="240" y="548" width="4" height="24"/>
+      <rect x="300" y="548" width="4" height="40"/>
+      <rect x="360" y="548" width="4" height="24"/>
+      <rect x="420" y="548" width="4" height="24"/>
+      <rect x="480" y="548" width="4" height="24"/>
+      <rect x="540" y="548" width="4" height="40"/>
+      <rect x="600" y="548" width="4" height="24"/>
+      <rect x="660" y="548" width="4" height="24"/>
+      <rect x="720" y="548" width="4" height="24"/>
+      <rect x="780" y="548" width="4" height="40"/>
+      <rect x="840" y="548" width="4" height="24"/>
+      <rect x="900" y="548" width="4" height="24"/>
+      <rect x="960" y="548" width="4" height="24"/>
+      <rect x="1020" y="548" width="4" height="40"/>
+      <rect x="1080" y="548" width="4" height="24"/>
+      <rect x="1140" y="548" width="4" height="24"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <text class="f" x="90" y="250" font-size="132" font-weight="700" letter-spacing="-4">
+    <tspan fill="#FFFFFF">mizo</tspan><tspan fill="#2D5BE3">s</tspan>
+  </text>
+
+  <!-- tagline -->
+  <text class="f" x="92" y="340" font-size="52" font-weight="600" fill="#FFFFFF" letter-spacing="-1">Your measurements, always handy.</text>
+  <text class="f" x="92" y="404" font-size="38" font-weight="400" fill="#A8A8A8" letter-spacing="-0.5">Save sizes for your family. Share with your tailor in one tap.</text>
+
+  <!-- pills -->
+  <g>
+    <rect x="90"  y="446" width="134" height="56" rx="28" fill="#2D5BE3"/>
+    <text class="f" x="157" y="483" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle">Free</text>
+
+    <rect x="240" y="446" width="186" height="56" rx="28" fill="#FFFFFF" fill-opacity="0.10"/>
+    <text class="f" x="333" y="483" font-size="26" font-weight="600" fill="#E8E8E8" text-anchor="middle">Works offline</text>
+
+    <rect x="442" y="446" width="208" height="56" rx="28" fill="#FFFFFF" fill-opacity="0.10"/>
+    <text class="f" x="546" y="483" font-size="26" font-weight="600" fill="#E8E8E8" text-anchor="middle">No account</text>
+  </g>
+  </g>
+</svg>

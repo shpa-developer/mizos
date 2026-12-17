@@ -1,0 +1,25 @@
+{
+  "name": "Mizos — Body Measurement App",
+  "short_name": "Mizos",
+  "description": "Store body measurements for the whole family and share them with your tailor in one tap. Free, offline, no account.",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1A1A1A",
+  "theme_color": "#1A1A1A",
+  "lang": "en-IN",
+  "categories": ["lifestyle", "shopping", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=in.mizos.measurements",
+      "id": "in.mizos.measurements"
+    }
+  ],
+  "prefer_related_applications": true
+}
